@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folha OS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* layout: topo de floresta com nome, botão e tela; cartões de recursos; passos numerados */
+:root{--bg:#f2f7ee;--fg:#12241a;--soft:#4b6252;--card:#fff;--line:#d3e2cd;--leaf:#2f7d3a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08130d;--fg:#e8f4e4;--soft:#9fbaa4;--card:#10241a;--line:#1f3b2a;--leaf:#8fdc86;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08130d;--fg:#e8f4e4;--soft:#9fbaa4;--card:#10241a;--line:#1f3b2a;--leaf:#8fdc86;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:radial-gradient(circle at 50% 0,#2f7d3a,#0b2415 60%,#06140c);color:#f0fbea;text-align:center;border-radius:0 0 32px 32px}
+header .wrap{padding-block:56px 40px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.2rem,14vw,6.5rem);letter-spacing:-.03em}
+h2{font-size:1.8rem;margin:48px 0 16px}
+h3{font-size:1.1rem;color:var(--leaf);margin-bottom:6px}
+header p{margin:8px auto 24px;max-width:42ch;font-size:1.1rem}
+.btn{display:inline-block;background:#b8ee9b;color:#08190f;font-weight:600;padding:16px 34px;border-radius:999px;text-decoration:none}
+.btn[href]:hover{background:#d5f8c2}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tela{display:block;width:100%;height:auto;margin-top:40px;border-radius:18px;border:1px solid #5da866;box-shadow:0 24px 60px #0008}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card p{margin:0;color:var(--soft)}
+ol{padding-left:22px;margin:0}li{padding-block:5px}
+footer{margin-top:48px;padding-block:20px 32px;border-top:1px solid var(--line);color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <svg width="88" height="88" viewBox="0 0 128 128" role="img" aria-label="Folha verde">
+    <path d="M20 108C10 50 50 14 116 12C116 78 76 120 20 108Z" fill="#4caf50" stroke="#d8f5c8" stroke-width="4"/>
+    <path d="M10 118C40 90 70 60 102 26M42 88L36 62M60 70L58 42M78 51L80 28M42 88L70 96M60 70L90 74M78 51L102 52" fill="none" stroke="#d8f5c8" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <h1>Folha OS</h1>
+  <p>XFCE com cantos arredondados, dock e instalador. Para notebooks e máquinas virtuais de 64 bits.</p>
+  <a class="btn" id="baixar">ISO em breve</a>
+  <svg class="tela" viewBox="0 0 800 450" role="img" aria-label="Ilustração da área de trabalho: painel no topo, janela arredondada e dock embaixo">
+    <rect width="800" height="450" fill="#1d4a2b"/>
+    <g fill="#4caf50" stroke="#e6ffd9" stroke-width="2" opacity=".6">
+      <path transform="translate(40 460) rotate(30)" d="M0 0C-60-80-40-180 0-230C40-180 60-80 0 0Z"/>
+      <path transform="translate(130 470) rotate(-8) scale(.7)" d="M0 0C-60-80-40-180 0-230C40-180 60-80 0 0Z"/>
+      <path transform="translate(790 10) rotate(215)" d="M0 0C-60-80-40-180 0-230C40-180 60-80 0 0Z"/>
+    </g>
+    <rect x="6" y="-14" width="788" height="42" rx="14" fill="#e9ece8"/>
+    <path d="M17 21C15 12 21 8 30 8C30 17 25 23 17 21Z" fill="#3fa34d"/>
+    <text x="36" y="19" font-size="11" fill="#1c241e">Aplicativos</text>
+    <text x="750" y="19" font-size="11" fill="#1c241e">12:59</text>
+    <rect x="200" y="86" width="420" height="260" rx="16" fill="#f7f8f6"/>
+    <text x="410" y="108" font-size="12" text-anchor="middle" fill="#1c241e">Chromium</text>
+    <rect x="220" y="122" width="380" height="26" rx="13" fill="#e3e8e1"/>
+    <rect x="220" y="166" width="180" height="156" rx="12" fill="#cfe8c2"/>
+    <rect x="420" y="166" width="180" height="70" rx="12" fill="#dfe7da"/>
+    <rect x="420" y="252" width="180" height="70" rx="12" fill="#dfe7da"/>
+    <rect x="265" y="388" width="270" height="52" rx="18" fill="#e9ece8" opacity=".92"/>
+    <g fill="#2f6b3a"><rect x="281" y="397" width="34" height="34" rx="10"/><rect x="325" y="397" width="34" height="34" rx="10"/><rect x="427" y="397" width="34" height="34" rx="10"/><rect x="471" y="397" width="34" height="34" rx="10"/></g>
+    <rect x="369" y="387" width="44" height="44" rx="13" fill="#4caf50"/>
+  </svg>
+</div></header>
+<main class="wrap">
+  <h2>O que vem</h2>
+  <div class="cards">
+    <div class="card"><h3>NovaDock</h3><p>Dock com ícones que aumentam ao passar o mouse, junto do painel do XFCE.</p></div>
+    <div class="card"><h3>Cantos arredondados</h3><p>Janelas e painel com bordas suaves.</p></div>
+    <div class="card"><h3>Chromium</h3><p>Navegador padrão, em português.</p></div>
+    <div class="card"><h3>Instalador</h3><p>Teste direto do pendrive e instale quando quiser.</p></div>
+    <div class="card"><h3>Tema de folhas</h3><p>Ícone próprio e três wallpapers.</p></div>
+    <div class="card"><h3>Base Debian</h3><p>Debian trixie, com drivers de Wi-Fi e som para notebooks.</p></div>
+  </div>
+  <h2>Como instalar</h2>
+  <ol>
+    <li>Baixe o arquivo FolhaOS.iso.</li>
+    <li>Na máquina virtual, use a ISO como CD. No notebook, grave em um pendrive (isso apaga o pendrive).</li>
+    <li>Ligue pelo pendrive e teste o sistema.</li>
+    <li>Faça backup e abra Instalar Folha OS. A opção de apagar o disco remove todos os arquivos.</li>
+  </ol>
+  <footer>Folha OS é um projeto pessoal baseado no Debian, sem vínculo oficial com o Debian.</footer>
+</main>
+<script>
+// Cole aqui o link direto da ISO
+const ISO_URL = "https://github.com/Gabrielnarozi/folha-os/releases/download/v1.0/FolhaOS.iso";
+if (ISO_URL) {
+  const b = document.getElementById("baixar");
+  b.href = ISO_URL; b.textContent = "Baixar ISO";
+}
+</script>
+</body>
+</html>
